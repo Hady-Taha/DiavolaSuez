@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import logo from './assets/logo.png'
 import MenuItem from './components/MenuItem.vue'
+import OffersBanner from './components/OffersBanner.vue'
 import OrderSheet from './components/OrderSheet.vue'
 import { useCart } from './composables/useCart'
 import { contact, pizzas, sides } from './data/menu'
@@ -31,6 +32,8 @@ const sheetOpen = ref(false)
         </a>
       </div>
     </header>
+
+    <OffersBanner />
 
     <main class="px-4">
       <!-- إزاي تطلب: 3 خطوات -->

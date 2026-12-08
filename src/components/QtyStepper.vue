@@ -1,10 +1,15 @@
 <script setup>
-defineProps({ qty: { type: Number, required: true }, label: { type: String, default: '' } })
+defineProps({
+  qty: { type: Number, required: true },
+  label: { type: String, default: '' },
+  // dark = للاستخدام فوق خلفية حمرا أو فاتحة
+  dark: Boolean,
+})
 defineEmits(['inc', 'dec'])
 </script>
 
 <template>
-  <div class="flex items-center rounded-full bg-brand font-bold text-ink">
+  <div class="flex items-center rounded-full font-bold" :class="dark ? 'bg-ink text-cream' : 'bg-brand text-ink'">
     <button
       type="button"
       class="grid h-11 w-11 place-items-center rounded-full text-2xl leading-none active:bg-black/15"

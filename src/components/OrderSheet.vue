@@ -145,6 +145,7 @@ onBeforeUnmount(() => {
               <div class="flex items-center gap-3">
                 <div class="min-w-0 flex-1">
                   <p class="font-display text-2xl leading-tight">{{ cart.items[line.id].name }}</p>
+                  <p v-if="cart.isOffer(line.id)" class="text-sm text-cream/70">{{ cart.items[line.id].desc }}</p>
                   <p v-if="line.extras.length" class="text-sm text-cream/70">+ {{ line.extras.join('، ') }}</p>
                   <p class="font-bold text-brand">{{ cart.lineTotal(line) }} ج</p>
                 </div>

@@ -1,10 +1,11 @@
 // سلة الطلب: حالة واحدة مشتركة بين كل المكوّنات، ومحفوظة على جهاز العميل.
 import { computed, reactive, watch } from 'vue'
-import { contact, delivery, extras, pizzas, sides } from '../data/menu'
+import { contact, delivery, extras, offers, pizzas, sides } from '../data/menu'
 
 const STORE = 'diavola-cart-v1'
-const items = Object.fromEntries([...pizzas, ...sides].map((i) => [i.id, i]))
+const items = Object.fromEntries([...pizzas, ...sides, ...offers].map((i) => [i.id, i]))
 const pizzaIds = new Set(pizzas.map((p) => p.id))
+const offerIds = new Set(offers.map((o) => o.id))
 const extraPrice = Object.fromEntries(extras.map((e) => [e.name, e.price]))
 
 let uid = 0
@@ -87,6 +88,7 @@ function buildMessage({ name, address, notes }) {
   const rows = ['*طلب جديد من الموقع* 🍕', '']
   for (const line of state.lines) {
     rows.push(`${line.qty}× ${items[line.id].name} — ${lineTotal(line)} ج`)
+    if (offerIds.has(line.id)) rows.push(`   (${items[line.id].desc})`)
     for (const e of line.extras) rows.push(`   + ${e} (${extraPrice[e]} ج)`)
   }
   rows.push('')
@@ -108,6 +110,7 @@ export function useCart() {
     lines: state.lines,
     items,
     isPizza: (id) => pizzaIds.has(id),
+    isOffer: (id) => offerIds.has(id),
     count,
     subtotal,
     total,

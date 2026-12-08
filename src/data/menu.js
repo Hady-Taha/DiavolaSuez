@@ -122,3 +122,36 @@ export const extras = [
 
 // أصناف جانبية بتتطلب لوحدها
 export const sides = [{ id: 'fries', name: 'فرايز', price: 30, desc: 'بطاطس مقلية' }]
+
+// العروض اللي بتظهر في البانر فوق المنيو، والعميل يقدر يطلبها بضغطة. سيبها [] والبانر يختفي.
+// ⚠ دي عروض تجريبية للعرض على صاحب المطعم — الأسعار والمحتوى لازم يتأكدوا منه قبل ما الموقع يتنشر للعملاء.
+// desc = محتوى العرض (بيتكتب في رسالة الواتساب) · oldPrice = السعر قبل العرض (اختياري) · tone: red | dark | cream
+export const offers = [
+  {
+    id: 'offer-diavola-combo',
+    badge: 'كومبو',
+    name: 'كومبو ديافولا',
+    desc: 'بيتزا ديافولا + فرايز',
+    price: 240,
+    oldPrice: 255,
+    tone: 'red',
+  },
+  {
+    id: 'offer-two-margherita',
+    badge: 'وفّر 30 ج',
+    name: 'عرض الاتنين',
+    desc: '2 بيتزا مارجريتا',
+    price: 290,
+    oldPrice: 320,
+    tone: 'dark',
+  },
+  {
+    id: 'offer-friends',
+    badge: 'للصحاب',
+    name: 'عزومة الصحاب',
+    desc: 'ديافولا + ببروني + فراخ رانش + فرايز',
+    price: 620,
+    oldPrice: 690,
+    tone: 'cream',
+  },
+]
