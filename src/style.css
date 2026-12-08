@@ -22,6 +22,16 @@ body {
   overflow-x: hidden;
 }
 
+/* يقص أي حاجة خارجة عن عرض الشاشة من غير ما يعمل سكرول جانبي */
+.clip-x {
+  overflow-x: hidden;
+}
+@supports (overflow: clip) {
+  .clip-x {
+    overflow-x: clip;
+  }
+}
+
 /* ملمس خشن خفيف زي ختم اللوجو */
 .grain::after {
   content: "";

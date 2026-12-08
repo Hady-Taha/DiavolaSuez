@@ -77,7 +77,7 @@ onBeforeUnmount(() => ctx?.revert())
 </script>
 
 <template>
-  <div ref="root">
+  <div ref="root" class="clip-x">
     <!-- الشريط العلوي -->
     <nav class="site-nav fixed inset-x-0 top-0 z-50 flex items-center justify-between px-5 py-3 transition-colors duration-300 md:px-12">
       <a href="#top" aria-label="Diavola Suez">
@@ -99,9 +99,12 @@ onBeforeUnmount(() => ctx?.revert())
     <main>
       <HeroShowcase />
 
-      <div class="marquee relative z-10 -mx-4 -rotate-2 overflow-hidden bg-brand py-3 text-ink md:py-4" dir="ltr">
-        <div class="marquee-track w-max whitespace-nowrap font-latin text-2xl md:text-4xl">
-          {{ marquee.repeat(8) }}
+      <!-- الغلاف بيقص أطراف الشريط المايل عشان الصفحة ماتتسحبش يمين وشمال -->
+      <div class="clip-x pointer-events-none relative z-10 -my-8 py-8">
+        <div class="marquee -mx-4 -rotate-2 overflow-hidden bg-brand py-3 text-ink md:py-4" dir="ltr">
+          <div class="marquee-track w-max whitespace-nowrap font-latin text-2xl md:text-4xl">
+            {{ marquee.repeat(8) }}
+          </div>
         </div>
       </div>
 
