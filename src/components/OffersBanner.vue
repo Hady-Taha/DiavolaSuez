@@ -9,9 +9,9 @@ import QtyStepper from './QtyStepper.vue'
 const cart = useCart()
 
 const TONES = {
-  red: { card: 'bg-brand text-ink', badge: 'bg-ink text-cream', action: 'bg-ink text-cream', dark: true },
-  dark: { card: 'border border-brand bg-coal text-cream', badge: 'bg-brand text-ink', action: 'bg-brand text-ink', dark: false },
-  cream: { card: 'bg-cream text-ink', badge: 'bg-brand text-ink', action: 'bg-ink text-cream', dark: true },
+  red: { card: 'bg-brand text-white', badge: 'bg-ink text-cream', action: 'bg-ink text-cream', dark: true },
+  light: { card: 'border border-brand bg-card text-ink', badge: 'bg-brand text-white', action: 'bg-brand text-white', dark: false },
+  dark: { card: 'bg-ink text-cream', badge: 'bg-brand text-white', action: 'bg-brand text-white', dark: false },
 }
 
 const track = ref(null)
@@ -47,7 +47,7 @@ function go(i) {
       <article
         v-for="o in offers"
         :key="o.id"
-        class="relative flex shrink-0 snap-center flex-col overflow-hidden rounded-2xl p-4"
+        class="relative flex shrink-0 snap-center flex-col overflow-hidden rounded-2xl p-4 shadow-sm"
         :class="[TONES[o.tone].card, offers.length > 1 ? 'w-[86%] md:w-[calc(50%-0.375rem)]' : 'w-full']"
       >
         <!-- شعلة اللوجو كخلفية خفيفة -->
@@ -107,7 +107,7 @@ function go(i) {
         :aria-current="i === active"
         @click="go(i)"
       >
-        <span class="h-1.5 rounded-full transition-all" :class="i === active ? 'w-5 bg-brand' : 'w-1.5 bg-white/25'"></span>
+        <span class="h-1.5 rounded-full transition-all" :class="i === active ? 'w-5 bg-brand' : 'w-1.5 bg-ink/25'"></span>
       </button>
     </div>
   </section>

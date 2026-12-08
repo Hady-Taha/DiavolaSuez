@@ -125,7 +125,7 @@ export const sides = [{ id: 'fries', name: 'فرايز', price: 30, desc: 'بط�
 
 // العروض اللي بتظهر في البانر فوق المنيو، والعميل يقدر يطلبها بضغطة. سيبها [] والبانر يختفي.
 // ⚠ دي عروض تجريبية للعرض على صاحب المطعم — الأسعار والمحتوى لازم يتأكدوا منه قبل ما الموقع يتنشر للعملاء.
-// desc = محتوى العرض (بيتكتب في رسالة الواتساب) · oldPrice = السعر قبل العرض (اختياري) · tone: red | dark | cream
+// desc = محتوى العرض (بيتكتب في رسالة الواتساب) · oldPrice = السعر قبل العرض (اختياري) · tone: red | light | dark
 export const offers = [
   {
     id: 'offer-diavola-combo',
@@ -143,7 +143,7 @@ export const offers = [
     desc: '2 بيتزا مارجريتا',
     price: 290,
     oldPrice: 320,
-    tone: 'dark',
+    tone: 'light',
   },
   {
     id: 'offer-friends',
@@ -152,6 +152,6 @@ export const offers = [
     desc: 'ديافولا + ببروني + فراخ رانش + فرايز',
     price: 620,
     oldPrice: 690,
-    tone: 'cream',
+    tone: 'dark',
   },
 ]

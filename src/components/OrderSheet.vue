@@ -104,13 +104,13 @@ onBeforeUnmount(() => {
       role="dialog"
       aria-modal="true"
       aria-label="طلبك"
-      class="sheet fixed inset-0 z-50 flex flex-col bg-ink md:start-auto md:w-[460px] md:border-s md:border-white/10"
+      class="sheet fixed inset-0 z-50 flex flex-col bg-paper md:start-auto md:w-[460px] md:border-s md:border-ink/10"
     >
-      <header class="flex items-center justify-between border-b border-white/10 px-4 py-3">
+      <header class="flex items-center justify-between border-b border-ink/10 px-4 py-3">
         <h2 class="font-display text-3xl">{{ sent ? 'خطوة أخيرة' : 'طلبك' }}</h2>
         <button
           type="button"
-          class="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-2xl leading-none"
+          class="grid h-11 w-11 place-items-center rounded-full bg-ink/10 text-2xl leading-none"
           aria-label="اقفل"
           @click="close"
         >
@@ -122,7 +122,7 @@ onBeforeUnmount(() => {
       <div v-if="sent" class="flex flex-1 flex-col items-center justify-center gap-5 px-6 text-center">
         <div class="grid h-20 w-20 place-items-center rounded-full bg-wa text-4xl text-ink">✓</div>
         <p class="font-display text-3xl leading-snug">دوس «إرسال» في واتساب<br />عشان طلبك يوصلنا</p>
-        <p class="text-cream/70">الطلب مكتوب جاهز في المحادثة، ناقص بس تبعته.</p>
+        <p class="text-ink/70">الطلب مكتوب جاهز في المحادثة، ناقص بس تبعته.</p>
         <a
           :href="link"
           target="_blank"
@@ -131,22 +131,22 @@ onBeforeUnmount(() => {
         >
           واتساب مافتحش؟ افتحه تاني
         </a>
-        <button type="button" class="w-full rounded-full border border-white/20 py-4 font-bold" @click="newOrder">
+        <button type="button" class="w-full rounded-full border border-ink/20 py-4 font-bold" @click="newOrder">
           بعت الطلب — ابدأ طلب جديد
         </button>
-        <button type="button" class="text-sm text-cream/60 underline" @click="sent = false">ارجع عدّل الطلب</button>
+        <button type="button" class="text-sm text-ink/60 underline" @click="sent = false">ارجع عدّل الطلب</button>
       </div>
 
       <template v-else>
         <div class="flex-1 space-y-6 overflow-y-auto overscroll-contain px-4 py-4">
           <!-- الأصناف -->
           <ul class="space-y-3">
-            <li v-for="line in cart.lines" :key="line.uid" class="rounded-2xl border border-white/10 bg-coal p-3">
+            <li v-for="line in cart.lines" :key="line.uid" class="rounded-2xl border border-ink/10 bg-card p-3">
               <div class="flex items-center gap-3">
                 <div class="min-w-0 flex-1">
                   <p class="font-display text-2xl leading-tight">{{ cart.items[line.id].name }}</p>
-                  <p v-if="cart.isOffer(line.id)" class="text-sm text-cream/70">{{ cart.items[line.id].desc }}</p>
-                  <p v-if="line.extras.length" class="text-sm text-cream/70">+ {{ line.extras.join('، ') }}</p>
+                  <p v-if="cart.isOffer(line.id)" class="text-sm text-ink/70">{{ cart.items[line.id].desc }}</p>
+                  <p v-if="line.extras.length" class="text-sm text-ink/70">+ {{ line.extras.join('، ') }}</p>
                   <p class="font-bold text-brand">{{ cart.lineTotal(line) }} ج</p>
                 </div>
                 <QtyStepper
@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
               <template v-if="cart.isPizza(line.id)">
                 <button
                   type="button"
-                  class="mt-2 flex h-10 items-center gap-1 text-sm font-bold text-cream/80"
+                  class="mt-2 flex h-10 items-center gap-1 text-sm font-bold text-ink/80"
                   :aria-expanded="expanded.has(line.uid)"
                   @click="toggleExpanded(line.uid)"
                 >
@@ -176,8 +176,8 @@ onBeforeUnmount(() => {
                       class="h-10 rounded-full border px-4 text-sm font-semibold"
                       :class="
                         line.extras.includes(e.name)
-                          ? 'border-brand bg-brand text-ink'
-                          : 'border-white/20 text-cream'
+                          ? 'border-brand bg-brand text-white'
+                          : 'border-ink/20 text-ink'
                       "
                       :aria-pressed="line.extras.includes(e.name)"
                       @click="cart.toggleExtra(line, e.name)"
@@ -185,7 +185,7 @@ onBeforeUnmount(() => {
                       {{ e.name }} +{{ e.price }}
                     </button>
                   </div>
-                  <p v-if="line.qty > 1" class="mt-2 text-xs text-cream/60">
+                  <p v-if="line.qty > 1" class="mt-2 text-xs text-ink/60">
                     الإضافات هتتحط على الـ {{ line.qty }} بيتزا. عايز واحدة مختلفة؟ ضيفها تاني من المنيو.
                   </p>
                 </div>
@@ -224,21 +224,21 @@ onBeforeUnmount(() => {
               <span v-if="tried && errors.address" class="mt-1 block text-sm text-brand">{{ errors.address }}</span>
             </label>
             <label class="block">
-              <span class="mb-1 block text-sm font-semibold">ملاحظات <span class="text-cream/50">(اختياري)</span></span>
+              <span class="mb-1 block text-sm font-semibold">ملاحظات <span class="text-ink/50">(اختياري)</span></span>
               <input v-model="customer.notes" type="text" class="field" />
             </label>
           </div>
         </div>
 
         <!-- الإجمالي وزرار الإرسال -->
-        <footer class="sheet-footer space-y-3 border-t border-white/10 bg-coal px-4 pt-3">
+        <footer class="sheet-footer space-y-3 border-t border-ink/10 bg-card px-4 pt-3">
           <dl class="space-y-1 text-sm">
             <div class="flex justify-between">
-              <dt class="text-cream/70">الأصناف</dt>
+              <dt class="text-ink/70">الأصناف</dt>
               <dd>{{ subtotal }} ج</dd>
             </div>
             <div class="flex justify-between">
-              <dt class="text-cream/70">التوصيل</dt>
+              <dt class="text-ink/70">التوصيل</dt>
               <dd>{{ delivery.fee == null ? 'هيتأكد على واتساب' : `${delivery.fee} ج` }}</dd>
             </div>
             <div class="flex items-baseline justify-between font-display text-2xl">
@@ -273,11 +273,11 @@ onBeforeUnmount(() => {
 .field {
   width: 100%;
   border-radius: 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.2);
-  background: var(--color-coal);
+  border: 1px solid rgb(28 22 19 / 0.25);
+  background: var(--color-card);
   padding: 0.75rem 1rem;
   font-size: 1rem; /* 16px عشان الآيفون مايعملش zoom */
-  color: var(--color-cream);
+  color: var(--color-ink);
 }
 .field:focus {
   outline: 2px solid var(--color-brand);

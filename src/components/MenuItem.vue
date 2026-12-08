@@ -11,8 +11,8 @@ const qty = computed(() => cart.countOf(props.item.id))
 
 <template>
   <article
-    class="flex gap-3 rounded-2xl border bg-coal p-3 transition-colors"
-    :class="qty ? 'border-brand' : 'border-white/10'"
+    class="flex gap-3 rounded-2xl border bg-card p-3 shadow-sm transition-colors"
+    :class="qty ? 'border-brand' : 'border-ink/10'"
   >
     <div class="h-20 w-20 shrink-0">
       <PizzaArt v-if="item.base" :base="item.base" :toppings="item.toppings" :seed="item.seed" :image="item.image" />
@@ -31,14 +31,14 @@ const qty = computed(() => cart.countOf(props.item.id))
 
     <div class="flex min-w-0 flex-1 flex-col">
       <h3 class="font-display text-2xl leading-tight">{{ item.name }}</h3>
-      <p class="text-sm leading-snug text-cream/60">{{ item.desc }}</p>
+      <p class="text-sm leading-snug text-ink/60">{{ item.desc }}</p>
       <div class="mt-auto flex items-center justify-between pt-2">
         <p class="font-display text-2xl text-brand">{{ item.price }} <span class="text-base">ج</span></p>
         <QtyStepper v-if="qty" :qty="qty" :label="item.name" @inc="cart.add(item.id)" @dec="cart.removeOne(item.id)" />
         <button
           v-else
           type="button"
-          class="h-11 rounded-full bg-brand px-6 font-bold text-ink active:scale-95"
+          class="h-11 rounded-full bg-brand px-6 font-bold text-white active:scale-95"
           :aria-label="`أضف ${item.name} للطلب`"
           @click="cart.add(item.id)"
         >

@@ -2,14 +2,14 @@
 defineProps({
   qty: { type: Number, required: true },
   label: { type: String, default: '' },
-  // dark = للاستخدام فوق خلفية حمرا أو فاتحة
+  // dark = عدّاد غامق، للاستخدام فوق خلفية حمرا
   dark: Boolean,
 })
 defineEmits(['inc', 'dec'])
 </script>
 
 <template>
-  <div class="flex items-center rounded-full font-bold" :class="dark ? 'bg-ink text-cream' : 'bg-brand text-ink'">
+  <div class="flex items-center rounded-full font-bold" :class="dark ? 'bg-ink text-cream' : 'bg-brand text-white'">
     <button
       type="button"
       class="grid h-11 w-11 place-items-center rounded-full text-2xl leading-none active:bg-black/15"

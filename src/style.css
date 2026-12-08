@@ -3,17 +3,18 @@
 @theme {
   --color-brand: #e2482e;
   --color-brand-dark: #b03929;
-  --color-ink: #0e0e0e;
-  --color-coal: #171717;
-  --color-cream: #f5ead8;
+  --color-paper: #faf5ec; /* خلفية الصفحة */
+  --color-card: #ffffff; /* الكروت */
+  --color-ink: #1c1613; /* النص والعناصر الغامقة */
+  --color-cream: #fff8ee; /* نص فاتح فوق عنصر غامق */
   --color-wa: #25d366;
   --font-sans: "Cairo", system-ui, sans-serif;
   --font-display: "Lalezar", "Cairo", sans-serif;
 }
 
 html {
-  background: var(--color-ink);
-  color: var(--color-cream);
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 body {
